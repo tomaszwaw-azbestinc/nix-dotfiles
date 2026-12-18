@@ -1,0 +1,1 @@
+Moje pliki konfiguracyjne nixa
