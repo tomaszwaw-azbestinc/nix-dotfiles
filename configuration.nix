@@ -151,6 +151,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes"];
    sbctl
    gamemode
    gnomeExtensions.gamemode-shell-extension
+   libreoffice
  ];
 
  programs.thunderbird.enable = true;
