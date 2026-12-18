@@ -26,7 +26,6 @@
   	pcr15 = "4397853d5bc82dc830d30be8055b8c17505f3a5fc8908314e23047f9c26e1894";
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  hardware.nvidia.powerManagement.enable = true;
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
