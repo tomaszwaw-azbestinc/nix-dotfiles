@@ -8,6 +8,9 @@
   	shellAliases = {
   		nrs = "sudo nixos-rebuild switch --flake ~/nix-dotfiles#MarcinAzbest";
   	};
+  	initExtra = ''
+  	export PS1='\[\e[38;5;33m\]\u\[\e[0m\] w \[\e[38;5;40m\]\w\[\e[0m\] \\$ '
+  	'';
   };
   dconf = {
   	enable = true;

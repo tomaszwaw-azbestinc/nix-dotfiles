@@ -31,6 +31,9 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "MarcinAzbest"; # Define your hostname.
+  programs.bash.interactiveShellInit = ''
+  printf "%s %s \e[38;5;33m%s\e[0m\n\n" "$(date '+%a %e %b')" "$(date '+%H:%M:%S')" "$(hostname)"
+  '';
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
