@@ -152,6 +152,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes"];
    gamemode
    gnomeExtensions.gamemode-shell-extension
    libreoffice
+   signal-desktop
  ];
 
  programs.thunderbird.enable = true;
