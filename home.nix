@@ -20,6 +20,7 @@
   			gnomeExtensions.dash-to-dock.extensionUuid
   			gnomeExtensions.appindicator.extensionUuid
   			gnomeExtensions.gamemode-shell-extension.extensionUuid
+  			gnomeExtensions.appimage-manager.extensionUuid
   		];
   		};
   	"org/gnome/desktop/peripherals/mouse" = {

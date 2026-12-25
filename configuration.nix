@@ -93,6 +93,11 @@
   	}
   ];
 
+  programs.appimage = {
+  	enable = true;
+  	binfmt = true;
+  };
+
   # Configure keymap in X11
   services.xserver.xkb.layout = "pl";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
@@ -155,6 +160,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes"];
    gnomeExtensions.gamemode-shell-extension
    libreoffice
    signal-desktop
+   gnomeExtensions.appimage-manager
  ];
 
  programs.thunderbird.enable = true;
