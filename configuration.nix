@@ -4,6 +4,9 @@
 
 { config, lib, pkgs, ... }:
 
+let
+  Biyori = import ./Biyori.nix { inherit pkgs; };
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -83,9 +86,9 @@
   				color-scheme = "prefer-dark";
   			};
   			"org/gnome/shell/extensions/dash-to-dock" = {
-  				custom-background-color = "true";
+  				custom-background-color = true;
   				background-color = "rgb(27,27,27)";
-  				dock-fixed = "true";
+  				dock-fixed = true;
   				dock-position = "LEFT";
   				
   			};
@@ -160,7 +163,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes"];
    gnomeExtensions.gamemode-shell-extension
    libreoffice
    signal-desktop
-   gnomeExtensions.appimage-manager
+   Biyori
  ];
 
  programs.thunderbird.enable = true;

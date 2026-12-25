@@ -20,8 +20,8 @@
   			gnomeExtensions.dash-to-dock.extensionUuid
   			gnomeExtensions.appindicator.extensionUuid
   			gnomeExtensions.gamemode-shell-extension.extensionUuid
-  			gnomeExtensions.appimage-manager.extensionUuid
   		];
+  		favorite-apps = ["brave-origin.desktop" "org.gnome.Calendar.desktop" "org.gnome.Music.desktop" "org.gnome.Nautilus.desktop" "org.gnome.Console.desktop" "spotify.desktop"];
   		};
   	"org/gnome/desktop/peripherals/mouse" = {
   	  		accel-profile = "flat";
@@ -37,9 +37,6 @@
   		cursor-theme = "Yaru";
   		icon-theme = "Yaru-blue-dark";
   		gtk-theme = "Yaru-blue-dark";
-  	};
-  	"org/gnome/shell" = {
-  		favorite-apps = ["brave-origin.desktop" "org.gnome.Calendar.desktop" "org.gnome.Music.desktop" "org.gnome.Nautilus.desktop" "org.gnome.Console.desktop" "spotify.desktop"];
   	};
   	"org/gnome/desktop/screensaver" = {
   		picture-uri = "file:///home/tomaszw/.local/share/backgrounds/2026-12-13-21-41-50-makima.png";
