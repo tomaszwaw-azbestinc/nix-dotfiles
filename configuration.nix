@@ -4,9 +4,6 @@
 
 { config, lib, pkgs, ... }:
 
-let
-  Biyori = import ./Biyori.nix { inherit pkgs; };
-in
 {
   imports =
     [ # Include the results of the hardware scan.

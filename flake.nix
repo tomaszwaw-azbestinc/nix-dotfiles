@@ -12,10 +12,20 @@
 		};
 	};
 
-	outputs = { self, nixpkgs, home-manager, lanzaboote, ...}: {
+	outputs = { self, nixpkgs, home-manager, lanzaboote, ...}:
+	let
+		system = "x86_64-linux";
+		overlay = final: prev: {
+			Biyori = final.callPackage ./Biyori.nix { };
+		};
+		pkgs = nixpkgs.legacyPackages.${system}.extend overlay;
+	in
+	{
+		packages.${system}.Biyori = pkgs.Biyori;
 		nixosConfigurations.MarcinAzbest = nixpkgs.lib.nixosSystem {
-			system = "x86_64-linux";
-			modules = [ 
+			inherit system;
+			modules = [
+			{ nixpkgs.overlays = [ overlay ]; }
 			./ensure-pcr.nix
 			./configuration.nix
 			lanzaboote.nixosModules.lanzaboote

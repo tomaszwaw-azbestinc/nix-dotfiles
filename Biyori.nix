@@ -1,10 +1,19 @@
-{ appimageTools, fetchurl }:
-appimageTools.wrapType2 {
-  pname = "Biyori";
-  version = "0.19.3";
+{ pkgs, ... }: let
+  pname = "biyori";
+  version = "0.21.0";
 
-  src = fetchurl {
-    url = "https://github.com/Venipa/Biyori/releases/download/v${version}/Biyori-v${version}-linux-x64.AppImage";
-    hash = "sha256-b8c3997831f8fdcb55c4884efb822443d74a3aace064e27fdc7abe922855efdf";
+  src = pkgs.fetchurl {
+    url = "https://github.com/Venipa/Biyori/releases/download/v${version}/Biyori-${version}-linux-x64.AppImage";
+    hash = "sha256-Tn7y1mj7zGNwm0OBx8TskfPbEMV14FYJXfoV0WA0hlQ=";
   };
-}
+  appimageContents = pkgs.appimageTools.extract {inherit pname version src;};
+in
+    pkgs.appimageTools.wrapType2 {
+      inherit pname version src;
+      extraInstallCommands = ''
+        install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+        substituteInPlace $out/share/applications/${pname}.desktop \
+          --replace 'Exec=AppRun' 'Exec=${pname}'
+        cp -r ${appimageContents}/usr/share/icons $out/share
+      '';
+    }
