@@ -8,7 +8,7 @@
   };
   appimageContents = appimageTools.extract {inherit pname version src;};
 in
-    pkgs.appimageTools.wrapType2 {
+    appimageTools.wrapType2 {
       inherit pname version src;
       extraInstallCommands = ''
         install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
