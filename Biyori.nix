@@ -1,4 +1,4 @@
-{ fetchurl, appimageTools }: let
+{ lib, fetchurl, appimageTools }: let
   pname = "biyori";
   version = "0.21.0";
 
@@ -16,4 +16,11 @@ in
           --replace 'Exec=AppRun' 'Exec=${pname}'
         cp -r ${appimageContents}/usr/share/icons $out/share
       '';
+
+      meta = {
+          description = "Biyori is a desktop anime tracker";
+          homepage = "https://biyori.moe/";
+          license = lib.licenses.asl20;
+          platforms = lib.platforms.linux;
+        };
     }
